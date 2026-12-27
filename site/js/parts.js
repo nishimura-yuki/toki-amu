@@ -2,6 +2,7 @@
 import { tr } from './i18n.js';
 import * as THREE from '../vendor/three/three.module.js';
 import { P, G, heartR, LIFT, CLICK_AT, clickAt, PULL, FULL, CLICK_SPRING } from './mech.js';
+import { SPIRAL, THREAD, GAP, NAME, NAME_W, LINE, SPACE } from './mark.js';
 import { ESC, gearOutline, escapeOutline, palletBody, stones, leverAt, CLICK } from './teeth.js';
 
 const T = Math.PI * 2, D = Math.PI / 180, V = (x, y) => new THREE.Vector2(x, y);
@@ -314,12 +315,16 @@ function hand(g, L, w, z, tail) {
   add(g, cyl(.72, z - .05, .24), M.blue);
 }
 function dialTexture() {
-  const S = 1024, c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d'), u = S / 33;
+  const S = 2048, c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d'), u = S / 33;
   x.fillStyle = '#eef0ec'; x.fillRect(0, 0, S, S); x.translate(S / 2, S / 2);
   const tick = (cx, cy, r0, r1, a, w, col) => { x.strokeStyle = col; x.lineWidth = w * u; x.beginPath(); x.moveTo(cx + Math.sin(a) * r0 * u, cy - Math.cos(a) * r0 * u); x.lineTo(cx + Math.sin(a) * r1 * u, cy - Math.cos(a) * r1 * u); x.stroke(); };
   for (let i = 0; i < 60; i++) tick(0, 0, 14.4, i % 5 ? 15.1 : 15.4, i * 6 * D, i % 5 ? .07 : .16, '#23272b');
   x.fillStyle = '#1d2125'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `500 ${2.5 * u}px "Avenir Next","Helvetica Neue",Arial,sans-serif`;
   for (let h = 1; h <= 12; h++) if (h < 5 || h > 7) x.fillText(h, Math.sin(h * 30 * D) * 12.3 * u, -Math.cos(h * 30 * D) * 12.3 * u);
+  // 12時側のロゴ
+  const draw = (d, col, w) => { x.strokeStyle = col; x.lineWidth = w; x.stroke(new Path2D(d)); }, m = 4.6 * u / 100, n = 6.4 * u / NAME_W;
+  x.save(); x.translate(-50 * m, -8.1 * u - 50 * m); x.scale(m, m); draw(SPIRAL, '#1d2125', LINE); draw(GAP, '#eef0ec', LINE + 2 * SPACE); draw(THREAD, '#2f55d4', LINE); x.restore();
+  x.save(); x.translate(-3.2 * u, -4.3 * u - 40 * n); x.scale(n, n); x.fill(new Path2D(NAME)); x.restore();
   const cy = 8 * u; x.fillStyle = '#e1e4df'; x.beginPath(); x.arc(0, cy, 4 * u, 0, T); x.fill();
   for (let i = 0; i < 12; i++) tick(0, cy, 3.2, 3.8, i * 30 * D, i % 3 ? .06 : .13, '#23272b');
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;

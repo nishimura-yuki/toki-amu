@@ -20,4 +20,7 @@ test('HTMLが読み込むファイルは、すべてある', async () => { for (
 test('Three.jsは、記録したハッシュと一致する', async () => {
   for (const [, sum, f] of (await text('vendor/three/VERSION.txt')).matchAll(/^([0-9a-f]{64})\s+(\S+)$/gm)) assert.equal(createHash('sha256').update(await readFile(new URL('vendor/three/' + f, S))).digest('hex'), sum, f);
 });
-test('ロゴは、最初の画面とほかの画面で同じ形をしている', async () => { const d = s => [...s.matchAll(/ d="([^"]+)"/g)].map(m => m[1]); const l = d(await text('logo.svg')); assert.equal(l.length, 3); const h = (await text('index.html')).match(/<p class="brand">.*?<\/p>/)[0]; assert.deepEqual(d(h), l); });
+test('ロゴは、最初の画面、ほかの画面、文字盤で同じ形をしている', async () => {
+  const d = s => [...s.matchAll(/ d="([^"]+)"/g)].map(m => m[1]), l = d(await text('logo.svg')), m = await import('../site/js/mark.js');
+  assert.deepEqual(d((await text('index.html')).match(/<p class="brand">.*?<\/p>/)[0]), l); for (const p of [m.SPIRAL, m.THREAD, m.GAP]) assert.ok(l.includes(p));
+});
