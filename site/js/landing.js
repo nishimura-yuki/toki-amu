@@ -1,4 +1,3 @@
-import './gate.js';
 import { tr } from './i18n.js';
 import * as THREE from '../vendor/three/three.module.js';
 import { init, View, sound, reduced, buzz } from './engine.js';
@@ -6,6 +5,7 @@ import { make, M, RUNS, setGlass, ghostOf } from './parts.js';
 import { P, AMP, LIFT, lever, escapeAt, escapement, topAt, heartTop, heartAngle } from './mech.js';
 import { Works, TRAIN } from './works.js';
 import { film } from './film.js';
+import { ESC } from './teeth.js';
 import { $, T, ease, inout, seg, soundButtons, wrap, pickWheel, wheelAngle } from './common.js';
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z), at = (id, z) => v3(...P[id], z), phone = () => innerWidth <= 820;
 const glow = (o, id, v) => o[id].userData.glow(v);
@@ -89,26 +89,39 @@ function escape() {
   const o = {}, w = new Works(o), view = new View($('c-escape'), { cam: { size: 10 }, ease: 2.4 }), root = view.root; let hold = null, b = 0, vel = 0, n = 0;
   for (const id of ['fourth', 'escape', 'pallet', 'balance']) root.add(o[id] = make(id));
   o.balance.traverse(m => { if (m.isMesh && m.position.z === 0 && m.geometry.type === 'ExtrudeGeometry') m.material = M.shell; });
+  o.balance.getObjectByName('roller').material = new THREE.MeshStandardMaterial({ color: 0x9fc0ff, transparent: true, opacity: .1, depthWrite: false }); const hair = o.balance.getObjectByName('hair'); // ピンと溝の接触が見えるように、上の円板は透かす
   const plate = make('plate'); setGlass(plate, true); root.add(plate); const E = P.escape, Q = P.pallet;
-  const spot = a => v3(E[0] + 2.2 * Math.cos(a), E[1] + 2.2 * Math.sin(a), 1), R = spot(Math.PI / 6), L = spot(Math.PI / 2);
+  const spot = a => v3(E[0] + 2.2 * Math.cos(a), E[1] + 2.2 * Math.sin(a), 1), R0 = Math.PI / 6, L0 = Math.PI / 2, R = spot(R0), L = spot(L0);
+  // 歯が爪から外れる角度と、押し終わる角度(度)。動きの表から読む
+  const moved = k => { const e0 = escapeAt(1, 0); let b = LIFT; while (b > -LIFT && (e0 - escapeAt(1, (1 - b / LIFT) / 2)) * 180 / Math.PI < k) b -= .002; return b * 180 / Math.PI; }, FREE = moved(.15), DROP = moved(9.4);
   const flash = new THREE.Mesh(new THREE.SphereGeometry(.2, 20, 12), new THREE.MeshBasicMaterial({ color: 0xffc46b, transparent: true, depthTest: false })); flash.renderOrder = 8; root.add(flash);
   const set = p => { w.p = p; const e = escapement(p, AMP); w.rot.escape = e.escape; w.fit('fourth'); w.amp = AMP; w.apply(); };
-  const spark = (p, k) => { flash.visible = k > 0; flash.position.copy(p); flash.scale.setScalar(.5 + k); flash.material.opacity = Math.min(1, k); };
-  const vis = (pal, bal) => { o.pallet.visible = pal; o.balance.visible = bal; }, reset = () => { flash.visible = false; for (const i of ['escape', 'fourth', 'pallet']) glow(o, i, 0); };
-  const close = { x: (E[0] + Q[0]) / 2 + .1, y: (E[1] + Q[1]) / 2 + .5, z: .8, size: 7.4 };
+  // テンプが戻ってくるとき、角度bを通る瞬間。+30度で溝に入り、-30度で出ていく
+  const back1 = b => set(1 - Math.asin(b / AMP) / Math.PI);
+  // どこに触れて、どちらへ押しているか。矢印の先が接触点
+  const arrow = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape([[0, 0], [-.5, .3], [-.5, .11], [-1.3, .11], [-1.3, -.11], [-.5, -.11], [-.5, -.3]].map(q => new THREE.Vector2(...q)))), new THREE.MeshBasicMaterial({ color: 0xffc46b, transparent: true, depthTest: false, side: THREE.DoubleSide })); arrow.renderOrder = 9; root.add(arrow);
+  const point = (x, y, z, a, size, k) => { for (const m of [arrow, flash]) { m.visible = k > 0; m.position.set(x, y, z); m.material.opacity = Math.min(1, k); } arrow.rotation.z = a; arrow.scale.setScalar(size); flash.scale.setScalar(size * .55); };
+  const pin = (b, forkPushes, k, size = .34) => { const a = 240 * Math.PI / 180 + b, d = a - Math.PI / 2, s = forkPushes ? -ESC.pinR : ESC.pinR; point(P.balance[0] + ESC.pin * Math.cos(a) + s * Math.cos(d), P.balance[1] + ESC.pin * Math.sin(a) + s * Math.sin(d), .95, d, size, k); };
+  const tooth = (near, k, size = .5) => { const s = T / 15, a = w.rot.escape + s * Math.round((near - w.rot.escape) / s); point(E[0] + ESC.R * Math.cos(a), E[1] + ESC.R * Math.sin(a), .95, a - Math.PI / 2, size, k); };
+  const vis = (pal, bal, bg = true) => { o.pallet.visible = pal; o.balance.visible = bal; plate.visible = bg; } /* 接触点に寄る場面では、紛らわしい地板の石を外す */, reset = () => { flash.visible = arrow.visible = false; hair.visible = false; for (const i of ['escape', 'fourth', 'pallet']) glow(o, i, 0); };
+  const nearPin = { x: 6.62, y: -2.2, z: .9, size: 2.7 }, nearR = { x: R.x - .1, y: R.y + .15, z: .8, size: 3 }, nearL = { x: L.x + .2, y: L.y + .1, z: .8, size: 3 }, deg = Math.PI / 180;
   let lastN = 0;
   film($('f-escape'), view, [
     { d: 4.5, text: tr('止めるものがないと、歯車は一気に回りきってしまいます。'), cam: { x: 2, y: -7, z: 1, size: 15, tilt: -.6, yaw: .2 }, enter: () => { reset(); vis(false, false); }, run: (t, d) => { w.turn('escape', -d * T * 1.7 * seg(t, 0, 1)); w.apply(); } },
-    { d: 4.5, text: tr('そこでアンクルの赤い爪が、歯を1つ受け止めます。'), cam: { ...close, tilt: -.3, yaw: .1 }, tags: [{ name: tr('止める'), at: R, dx: 58, cls: 'hot' }], enter: () => { reset(); vis(true, false); }, run: t => { set(-.03 + .33 * ease(seg(t, .5, 2))); spark(R, seg(t, 1.0, 1.3) * (.75 + .25 * Math.sin(t * 6))); glow(o, 'pallet', .12 * seg(t, 1, 1.5)); } },
-    { d: 5, text: tr('往復するテンプが戻ってきて、アンクルをはじくと、爪が外れます。'), cam: { x: 6, y: -3.6, z: 1, size: 12.5, tilt: -.45, yaw: -.15 }, tags: [{ name: tr('テンプ'), at: at('balance', 3.6), dy: -34 }, { name: tr('放す'), at: R, dx: 58, cls: 'hot' }], enter: () => { reset(); vis(true, true); }, run: t => { set(t < 2.6 ? .3 + .66 * inout(t / 2.6) : .96 + .032 * seg(t, 2.6, 5)); spark(R, 1 - seg(t, 3, 3.8)); } },
-    { d: 5, text: tr('放された歯は爪を押し、テンプに勢いを渡します。すぐに反対の爪が、次の歯を止めます。'), cam: { ...close, tilt: -.3, yaw: -.1 }, tags: [{ name: tr('また止める'), at: L, dx: -64, dy: -6, cls: 'hot' }], enter: () => { reset(); vis(true, true); }, run: t => { set(.985 + .055 * inout(seg(t, .3, 3.4)) + .2 * ease(seg(t, 3.4, 5))); glow(o, 'escape', .3 * seg(t, .3, 1) * (1 - seg(t, 3, 3.6))); spark(L, seg(t, 3.2, 3.6)); } },
-    { d: 7, text: tr('これを1秒に5回。時計の「チチチ」という音は、歯を止める音です。'), cam: { x: 4.6, y: -4, z: 1, size: 17, tilt: -.6, yaw: .25 }, enter: () => { reset(); vis(true, true); w.p = .3; lastN = 0; }, run: (t, d) => { set(w.p + d * (.25 + 4.75 * inout(seg(t, .4, 3)))); const k = Math.floor(w.p + .5); if (k !== lastN) { lastN = k; sound.tick(k % 2, .25); } } }
-  ], { text: tr('テンプ(大きな輪)を左右に回してみてください。往復するたびに、歯が1つずつ進みます。'), cam: { x: 5.4, y: -3.4, z: 1, size: 14.5, tilt: -.35, yaw: 0 }, tags: [{ name: tr('ここを回す'), at: v3(P.balance[0] + 3.4, P.balance[1] + 3.4, 3.2), dy: -18 }], enter: () => { reset(); vis(true, true); b = 1.2; vel = 0; n = 0; }, run: d => {
-    if (!hold) { vel -= b * 60 * d; vel *= Math.exp(-d * .55); b += vel * d; }
+    { d: 4.5, text: tr('そこでアンクルの赤い爪が、歯を1つ受け止めます。'), cam: { ...nearR, size: 4.2, tilt: -.3, yaw: .1 }, tags: [{ name: tr('止める'), at: R, dx: 74, dy: -46, cls: 'hot' }], enter: () => { reset(); vis(true, false, false); }, run: t => { set(-.03 + .33 * ease(seg(t, .5, 2))); tooth(R0, seg(t, 1.1, 1.5)); } },
+    { d: 5, text: tr('テンプが戻ってきました。テンプの赤いピンが、アンクルの先の溝に入り、壁を押します。'), cam: { ...nearPin, tilt: -.1, yaw: 0 }, tags: [{ name: tr('テンプのピン'), at: v3(6.7, -2.05, 1), dx: 84, dy: -58 }, { name: tr('アンクルの先'), at: v3(6.3, -2.75, 1), dx: -70, dy: 52 }], enter: () => { reset(); vis(true, true, false); }, run: t => { const b = (75 - 48 * ease(seg(t, .3, 2.2)) - (27 - FREE) * inout(seg(t, 2.6, 4.7))) * deg; back1(b); pin(b, false, seg(t, 2.3, 2.7)); } },
+    { d: 4.5, text: tr('先が押されると、根元の赤い爪がずれて、止めていた歯が外れます。'), cam: { ...nearR, tilt: -.25, yaw: 0 }, tags: [{ name: tr('外れる'), at: R, dx: 74, dy: -46, cls: 'hot' }], enter: () => { reset(); vis(true, false, false); }, run: t => { back1((28 - (28 - FREE) * inout(seg(t, .5, 3.9))) * deg); tooth(R0, 1 - seg(t, 3.6, 4)); } },
+    { d: 4.5, text: tr('外れた歯は、爪の斜めの面を押しながら進みます。'), cam: { ...nearR, tilt: -.25, yaw: 0 }, tags: [{ name: tr('歯が押す'), at: R, dx: 74, dy: -46, cls: 'hot' }], enter: () => { reset(); vis(true, false, false); }, run: t => { back1((FREE - (FREE - DROP) * inout(seg(t, .4, 4))) * deg); tooth(R0, seg(t, .3, .6)); } },
+    { d: 4.5, text: tr('その力で、今度はアンクルの先がピンを押し、テンプに勢いを足します。'), cam: { ...nearPin, tilt: -.1, yaw: 0 }, tags: [{ name: tr('アンクルが押す'), at: v3(6.7, -2.05, 1), dx: 78, dy: -58, cls: 'hot' }], enter: () => { reset(); vis(true, true, false); }, run: t => { const b = (FREE - (FREE - DROP) * inout(seg(t, .3, 3.2)) - 50 * ease(seg(t, 3.2, 4.4))) * deg; back1(b); pin(b, true, seg(t, .2, .5) * (1 - seg(t, 3.1, 3.3))); } },
+    { d: 4, text: tr('すぐに反対の爪が、次の歯を受け止めます。'), cam: { ...nearL, size: 4.2, tilt: -.25, yaw: 0 }, tags: [{ name: tr('また止める'), at: L, dx: -70, dy: -46, cls: 'hot' }], enter: () => { reset(); vis(true, false, false); }, run: t => { back1((DROP + 1 - (DROP + 40) * ease(seg(t, .5, 2.4))) * deg); tooth(L0, seg(t, 1.7, 2.1)); } },
+    { d: 7, text: tr('これを1秒に5回。時計の「チチチ」という音は、歯を止める音です。'), cam: { x: 5.5, y: -4, z: 1, size: 9.5, tilt: -.35, yaw: .1 }, enter: () => { reset(); hair.visible = true; vis(true, true); plate.visible = false; w.p = .3; lastN = 0; }, run: (t, d) => { set(w.p + d * (.25 + 4.75 * inout(seg(t, .4, 3)))); const k = Math.floor(w.p + .5); if (k !== lastN) { lastN = k; sound.tick(k % 2, .25); } } }
+  ], { text: tr('テンプ(大きな輪)を左右に回してみてください。往復するたびに、歯が1つずつ進みます。'), cam: { x: 5.7, y: -3.5, z: 1, size: 9.6, tilt: -.25, yaw: 0 }, tags: [{ name: tr('ここを回す'), at: v3(P.balance[0] - 3.9, P.balance[1] + 2.2, 3.2), dy: -12 }], enter: () => { reset(); vis(true, true, false); b = 1.2; vel = 0; n = 0; }, run: d => {
+    if (!hold) { vel -= b * 12 * d; vel *= Math.exp(-d * .55); b += vel * d; }
     const s = n % 2 ? -1 : 1, c = Math.max(-1, Math.min(1, b / LIFT)); let q = Math.max(back, (s * c + 1) / 2); back = q; if (q >= 1) { n++; back = 0; q = 0; sound.tick(n % 2, .25); buzz(4); }
-    w.rot.escape = escapeAt(n, q); w.fit('fourth'); w.apply(); o.balance.rotation.z = b; o.balance.userData.spring(b); o.pallet.rotation.z = lever(b);
+    w.rot.escape = escapeAt(n, q); w.fit('fourth'); w.apply(); o.balance.rotation.z = b; o.balance.userData.spring(b); o.pallet.rotation.z = lever(b); if (Math.abs(b) < LIFT * .9) { arrow.visible = false; flash.visible = true; const a = 240 * deg + b; flash.position.set(P.balance[0] + ESC.pin * Math.cos(a), P.balance[1] + ESC.pin * Math.sin(a), .95); flash.scale.setScalar(.5); flash.material.opacity = .55; } else flash.visible = false;
   } });
-  let back = 0; grabber(view, $('f-escape'), { down: q => { if (!pickWheel(view, q, ['balance'])) return false; hold = wheelAngle(view, q, 'balance'); vel = 0; return true; }, move: q => { const a = wheelAngle(view, q, 'balance'); b = Math.max(-4.6, Math.min(4.6, b + wrap(a - hold))); hold = a; }, up: () => { hold = null; } });
+  let back = 0; grabber(view, $('f-escape'), { down: q => { hold = wheelAngle(view, q, 'balance'); // 映っているのは一部なので、どこをなぞっても回せる
+    vel = 0; return true; }, move: q => { const a = wheelAngle(view, q, 'balance'); b = Math.max(-4.6, Math.min(4.6, b + wrap(a - hold))); hold = a; }, up: () => { hold = null; } });
 }
 
 // ストップウォッチ：上のボタンが板を押し下げ、板がハートを回す

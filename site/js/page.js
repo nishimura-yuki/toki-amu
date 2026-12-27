@@ -8,6 +8,6 @@
   h.classList.remove('tl');
   document.querySelectorAll('[data-lang]').forEach(b => {
     b.textContent = en ? '日本語' : 'English'; b.lang = en ? 'ja' : 'en';
-    b.addEventListener('click', () => { const u = new URL(location.href); u.searchParams.set('lang', en ? 'ja' : 'en'); location.replace(u); });
+    b.addEventListener('click', () => { const u = new URL(h.dataset.only ? '../' : '', location.href); u.searchParams.set('lang', en ? 'ja' : 'en'); location.replace(u); });
   });
 })();

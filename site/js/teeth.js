@@ -26,7 +26,7 @@ export function hit(A, B) {
 
 /* ---- 脱進機 ---- */
 // アンクルの局所座標：原点が軸、+yがテンプ側、ガンギ車の中心は(0,-OA)
-export const ESC = { N: 15, R: 2.2, span: 30 * D, pin: .6, reach: 3.2, pinR: .1 }; ESC.OA = ESC.R / Math.cos(ESC.span);
+export const ESC = { N: 15, R: 2.2, span: 30 * D, pin: .6, reach: 3.2, pinR: .095 }; ESC.OA = ESC.R / Math.cos(ESC.span);
 export const leverAt = b => Math.atan2(ESC.pin * Math.sin(b), ESC.reach - ESC.pin * Math.cos(b));
 const toothPts = [[.74, 4.2], [1, 0], [1.012, 3.6], [.86, 7.6], [.76, 10]]; // [半径比, つま先からの角度]
 export const escapeTooth = i => toothPts.map(([k, a]) => pol(ESC.R * k, (i * 24 + a) * D));
@@ -41,7 +41,7 @@ export function stones(L) {
 }
 // アンクル本体の輪郭（反時計回り）。腕の内側は、ガンギ車の歯先より外を通る弧にする
 export function palletBody() {
-  const fork = [[.09, 1.8], [.42, 2.12], [.42, 2.56], [.3, 2.66], [.13, 2.66], [.13, 2.3]], arm = [[1.52, -.2], [1.2, -.02], [.55, .22], [.26, .36]], flip = a => [...a].reverse().map(([x, y]) => [-x, y]);
+  const fork = [[.09, 1.8], [.42, 2.12], [.42, 2.56], [.3, 2.65], [.1, 2.65], [.1, 2.3]], arm = [[1.52, -.2], [1.2, -.02], [.55, .22], [.26, .36]], flip = a => [...a].reverse().map(([x, y]) => [-x, y]);
   const under = Array.from({ length: 17 }, (_, k) => { const [x, y] = pol(ESC.R + .24, Math.PI / 2 + (34 - k * 4.25) * D); return [x, y - ESC.OA]; });
   return [...under, ...arm, ...fork, ...flip(fork), ...flip(arm)];
 }

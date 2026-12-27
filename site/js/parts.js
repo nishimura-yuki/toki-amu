@@ -2,7 +2,7 @@
 import { tr } from './i18n.js';
 import * as THREE from '../vendor/three/three.module.js';
 import { P, G, heartR, LIFT, CLICK_AT, clickAt, PULL, FULL, CLICK_SPRING } from './mech.js';
-import { gearOutline, escapeOutline, palletBody, stones, leverAt, CLICK } from './teeth.js';
+import { ESC, gearOutline, escapeOutline, palletBody, stones, leverAt, CLICK } from './teeth.js';
 
 const T = Math.PI * 2, D = Math.PI / 180, V = (x, y) => new THREE.Vector2(x, y);
 const polar = (r, a, c = [0, 0]) => V(c[0] + r * Math.cos(a), c[1] + r * Math.sin(a));
@@ -208,10 +208,10 @@ export const build = {
   balance(g) {
     add(g, ext(circle(4.8, [0, 0], 96), spokes(3, .75, 4.25, .5), 2.7, .4, .05), M.gilt);
     for (let i = 0; i < 12; i++) { const a = (i * 30 + 15) * D; add(g, cyl(.2, 3.08, .08, 4.53 * Math.cos(a), 4.53 * Math.sin(a), 14), M.steel); }
-    add(g, cyl(.2, .1, 3.9), M.steel); add(g, cyl(.95, 1.05, .15), M.steel); add(g, cyl(.45, 3.1, .4), M.gilt);
-    add(g, cyl(.1, .7, .4, ...xy(polar(.6, 240 * D)), 12), M.ruby);
+    add(g, cyl(.2, .1, 3.9), M.steel); add(g, cyl(.95, 1.05, .15), M.steel).name = 'roller'; add(g, cyl(.45, 3.1, .4), M.gilt);
+    add(g, cyl(ESC.pinR, .7, .4, ...xy(polar(ESC.pin, 240 * D)), 32), M.ruby); // 振り石。アンクルの先の溝に入る
     // ひげゼンマイ：外端は固定、内端だけが天輪と回る
-    const still = new THREE.Group(); g.add(still);
+    const still = new THREE.Group(); still.name = 'hair'; g.add(still);
     const s = ribbon(420, 3.22, .2, M.spring, (s, b) => [.45 + 2.3 * s, T * 11 * s + b * (1 - s) + COCK + STUD * D]);
     still.add(s); s.userData.set(0);
     g.userData.spring = b => { still.rotation.z = -b; s.userData.set(b); };

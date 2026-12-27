@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { P, LIFT, lever, escapement } from '../site/js/mech.js';
-import { escapeOutline, hit, leverAt, palletBody, rot, stones } from '../site/js/teeth.js';
+import { ESC, escapeOutline, hit, leverAt, palletBody, rot, stones } from '../site/js/teeth.js';
 import { PLAY } from '../site/js/works.js';
 import { D, fitted, TRAIN } from './helper.js';
 
@@ -29,3 +29,9 @@ test('アンクルを1回はじくと、半歯(12度)だけ進んでまた止ま
 test('長く動かしても、歯の位置がずれない', () => {
   const w = fitted([...TRAIN, 'pallet', 'balance']); w.lock(); w.amp = 4; const gap = () => w.rot.escape - escapement(w.p, w.amp).escape, g = gap(); for (let i = 0; i < 100000; i++) w.beat(.083); assert.ok(Math.abs(gap() - g) < 1e-6);
 });
+
+// テンプの赤いピン(振り石)と、アンクルの先の溝
+const pin = (b, r) => Array.from({ length: 24 }, (_, i) => { const a = 240 * D + b, c = i * 15 * D; return [P.balance[0] + ESC.pin * Math.cos(a) + r * Math.cos(c), P.balance[1] + ESC.pin * Math.sin(a) + r * Math.sin(c)]; });
+const onPin = (b, r) => hit(rot(body, AX + lever(b), P.pallet), pin(b, r));
+test('テンプのピンは、アンクルにめり込まない', () => { for (let a = -270; a <= 270; a += .5) assert.equal(onPin(a * D, ESC.pinR), false, `${a}度`); });
+test('溝を通るあいだ、ピンと壁は触れて見える', () => { for (let a = -24; a <= 24; a += 2) assert.equal(onPin(a * D, ESC.pinR + .012), true, `${a}度`); });

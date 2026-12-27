@@ -1,4 +1,3 @@
-import './gate.js';
 import { tr } from './i18n.js';
 import * as THREE from '../vendor/three/three.module.js';
 import { init, View, thumbnail, sound, reduced, buzz } from './engine.js';

@@ -3,5 +3,5 @@ FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809
 WORKDIR /tool
 COPY package.json package-lock.json .npmrc ./
 RUN npm ci --ignore-scripts
-COPY build.mjs ./
+COPY build.mjs english.mjs ./
 CMD ["node", "build.mjs"]

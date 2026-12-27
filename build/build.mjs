@@ -1,5 +1,6 @@
 // /src(読み取り専用)のサイトをまとめて小さくし、空の/outへ書き出す。既存のファイルは消さない
 import { build } from 'esbuild';
+import { english } from './english.mjs';
 import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 const S = '/src/', O = '/out/', opt = { bundle: true, minify: true, charset: 'utf8', legalComments: 'eof', target: ['es2022', 'safari16.4', 'chrome108', 'firefox115'], logLevel: 'info' };
 if ((await readdir(O)).length) throw new Error('出力先が空ではありません。新しいフォルダを指定してください。');
@@ -11,6 +12,7 @@ for (const [h, n] of [['index', 'landing'], ['build', 'build']]) {
   const t = await readFile(`${S}${h}.html`, 'utf8'), k = '<script type="module"'; if (t.split(k).length !== 2) throw new Error(h);
   await writeFile(`${O}${h}.html`, t.replace(k, pre(n) + k));
 }
-await mkdir(O + 'vendor/three', { recursive: true }); for (const f of ['icon.svg', 'logo.svg']) await cp(S + f, O + f);
+await mkdir(O + 'vendor/three', { recursive: true }); for (const f of ['icon.svg', 'logo.svg', 'touch.png', 'og.jpg', 'sitemap.xml']) await cp(S + f, O + f);
 for (const f of ['LICENSE', 'VERSION.txt']) await cp(S + 'vendor/three/' + f, O + 'vendor/three/' + f);
+await mkdir(O + 'en'); await writeFile(O + 'en/index.html', english(await readFile(O + 'index.html', 'utf8'), 'https://nishimura-yuki.github.io/toki-amu/'));
 await writeFile(O + '.nojekyll', '');

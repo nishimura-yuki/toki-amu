@@ -1,8 +1,13 @@
 // 英語の文章。鍵は画面に出る日本語そのもの。抜けはテスト(test/i18n.test.js)で見つける
 export const EN = {
+  'テンプが戻ってきました。テンプの赤いピンが、アンクルの先の溝に入り、壁を押します。': 'The balance swings back. Its red pin enters the slot at the tip of the pallet fork and pushes the wall.',
+  '先が押されると、根元の赤い爪がずれて、止めていた歯が外れます。': 'Pushed at its tip, the fork tilts. The red stone at its base slides aside and lets the tooth go.',
+  '外れた歯は、爪の斜めの面を押しながら進みます。': 'The freed tooth moves on, pushing the slanted face of the stone.',
+  'その力で、今度はアンクルの先がピンを押し、テンプに勢いを足します。': 'Now the fork pushes the pin instead, and the balance gains a little swing.',
+  'すぐに反対の爪が、次の歯を受け止めます。': 'Right away, the opposite stone catches the next tooth.',
+  'テンプのピン': 'Balance pin', 'アンクルの先': 'Fork tip', '外れる': 'Lets go', '歯が押す': 'Tooth pushes', 'アンクルが押す': 'Fork pushes',
   // 共通
   '音を消す': 'Sound off', '音を出す': 'Sound on', '場面{0}：{1}': 'Scene {0}: {1}', '一時停止': 'Pause', '再生': 'Play', '映像に戻る': 'Back to the film', '自分で動かす': 'Try it yourself',
-  '合言葉': 'Passphrase', '開く': 'Open', '合言葉が違います。': 'That passphrase is not right.',
   // トップページ
   '動き出しました。力がゼンマイからテンプまで届いています。': 'It is running. Power now flows from the mainspring to the balance.',
   '一番車': 'First wheel', '二番車': 'Center wheel', '三番車': 'Third wheel', '四番車': 'Fourth wheel',
@@ -14,8 +19,8 @@ export const EN = {
   '好きな歯車を指で回してみてください。全部つながって回ります。': 'Turn any wheel with your finger. They all move together.',
   '止めるものがないと、歯車は一気に回りきってしまいます。': 'With nothing to stop them, the wheels would spin until the spring ran out.',
   'そこでアンクルの赤い爪が、歯を1つ受け止めます。': 'So a red jewel on the pallet fork catches one tooth.', '止める': 'Stop',
-  '往復するテンプが戻ってきて、アンクルをはじくと、爪が外れます。': 'The balance swings back and flicks the fork, and the jewel lets go.', '放す': 'Release',
-  '放された歯は爪を押し、テンプに勢いを渡します。すぐに反対の爪が、次の歯を止めます。': 'The freed tooth pushes the jewel and gives the balance a kick. Then the other jewel catches the next tooth.', 'また止める': 'Stop again',
+  
+  'また止める': 'Stop again',
   'これを1秒に5回。時計の「チチチ」という音は、歯を止める音です。': 'This happens five times a second. The ticking you hear is teeth being stopped.',
   'テンプ(大きな輪)を左右に回してみてください。往復するたびに、歯が1つずつ進みます。': 'Swing the balance, the large ring, from side to side. Each full swing lets one tooth through.', 'ここを回す': 'Turn here',
   'ストップウォッチの針です。38秒で止めました。': 'A stopwatch hand, stopped at 38 seconds.', '上のボタンを押すと、一瞬で0に戻ります。なぜでしょう？': 'Press the button on top and it snaps back to 0. How?', '押す': 'Push',
