@@ -1,1 +1,0 @@
-(()=>{(()=>{let n="watch:lang",a=l=>l==="ja"||l==="en",t=new URLSearchParams(location.search).get("lang"),e=null;try{a(t)&&localStorage.setItem(n,t),e=localStorage.getItem(n)}catch{}a(t)&&(e=t),a(e)||(e=/^ja\b/i.test(navigator.language||"")?"ja":"en"),document.documentElement.lang=e,e==="en"&&document.documentElement.classList.add("tl")})();})();

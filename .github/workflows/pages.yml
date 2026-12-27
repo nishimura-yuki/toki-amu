@@ -1,0 +1,45 @@
+# mainに送ると、テスト → 圧縮 → GitHub Pagesへ公開。テストが1件でも失敗したら公開しない
+name: Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      # 使うのはGitHub公式のものだけ。あとから中身を変えられないよう、コミット番号で固定する
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: 道具を用意する(版はハッシュで固定)
+        run: docker build -t toki-build build
+      - name: テスト
+        run: docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges -v "$PWD:/w:ro" -w /w toki-build npm test
+      - name: 圧縮
+        run: |
+          mkdir -p dist/site
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" -v "$PWD/site:/src:ro" -v "$PWD/dist/site:/out" toki-build
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist/site
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
