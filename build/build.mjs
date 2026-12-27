@@ -11,6 +11,6 @@ for (const [h, n] of [['index', 'landing'], ['build', 'build']]) {
   const t = await readFile(`${S}${h}.html`, 'utf8'), k = '<script type="module"'; if (t.split(k).length !== 2) throw new Error(h);
   await writeFile(`${O}${h}.html`, t.replace(k, pre(n) + k));
 }
-await mkdir(O + 'vendor/three', { recursive: true }); await cp(S + 'icon.svg', O + 'icon.svg');
+await mkdir(O + 'vendor/three', { recursive: true }); for (const f of ['icon.svg', 'logo.svg']) await cp(S + f, O + f);
 for (const f of ['LICENSE', 'VERSION.txt']) await cp(S + 'vendor/three/' + f, O + 'vendor/three/' + f);
 await writeFile(O + '.nojekyll', '');

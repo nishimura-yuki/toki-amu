@@ -15,3 +15,4 @@ test('HTMLが読み込むファイルは、すべてある', async () => { for (
 test('Three.jsは、記録したハッシュと一致する', async () => {
   for (const [, sum, f] of (await text('vendor/three/VERSION.txt')).matchAll(/^([0-9a-f]{64})\s+(\S+)$/gm)) assert.equal(createHash('sha256').update(await readFile(new URL('vendor/three/' + f, S))).digest('hex'), sum, f);
 });
+test('ロゴは、最初の画面とほかの画面で同じ形をしている', async () => { const d = s => [...s.matchAll(/ d="([^"]+)"/g)].map(m => m[1]); const l = d(await text('logo.svg')); assert.equal(l.length, 3); const h = (await text('index.html')).match(/<p class="brand">.*?<\/p>/)[0]; assert.deepEqual(d(h), l); });
