@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11151a">
+<title data-en="Toki - Amu | Build a mechanical watch by hand">Toki - Amu | 自分の手で組み上げる、機械式時計</title>
+<meta name="description" content="この時計は、あなたが組むと動き出す。ブラウザで触れる、機械式時計の組み立て。無料、登録不要。" data-en="This watch starts when you build it. Assemble a mechanical watch in your browser. Free, no sign-up.">
+<meta property="og:title" content="Toki - Amu | 自分の手で組み上げる、機械式時計" data-en="Toki - Amu | Build a mechanical watch by hand">
+<meta property="og:description" content="この時計は、あなたが組むと動き出す。" data-en="This watch starts when you build it.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script src="js/lang.js"></script>
+<script src="js/page.js" defer></script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="modulepreload" href="js/shared-C2NW22YI.js">
+<script type="module" src="js/landing.js"></script>
+</head>
+<body>
+<header class="hero" id="hero">
+  <button type="button" class="lang" data-lang>English</button>
+  <canvas id="c-hero" aria-label="止まった機械式時計のムーブメント。最後の部品、テンプをはめると動き出します。" data-en-label="A stopped mechanical watch movement. Fit the last part, the balance, and it starts." role="img"></canvas>
+  <div class="hero-top"><p class="brand">Toki - Amu</p><p class="concept" data-en="A mechanical watch you build by hand">自分の手で組み上げる、機械式時計</p><h1 data-en="This watch starts when you build it.">この時計は、<br>あなたが組むと<wbr>動き出す。</h1></div>
+  <div class="hero-foot">
+    <p class="hint" id="hero-hint" aria-live="polite" data-en="Drag the balance to the glowing spot.">テンプを、光っている場所へ。</p>
+    <button class="link" id="hero-put" type="button" data-en="Fit it without dragging">ドラッグせずにはめる</button>
+    <div class="cta"><a class="btn" href="#entry" data-en="Build it">組んでみる</a><span data-en="Free, no sign-up">無料、登録不要</span></div>
+  </div>
+</header>
+<main>
+  <section class="film" id="f-spring">
+    <h2 data-en="Powered by nothing but a spring">ゼンマイの力だけで、<wbr>回りつづける</h2>
+    <div class="stage"><canvas id="c-spring" role="img" aria-label="ゼンマイの力が一番車から四番車へ伝わる様子" data-en-label="Power flowing from the mainspring barrel to the fourth wheel"></canvas><div class="tags"></div></div>
+    <div class="ctl"><div class="bars"></div><p class="cap"></p><div class="row"><button class="play" type="button"></button><button class="try" type="button" data-en="Try it yourself">自分で動かす</button></div></div>
+  </section>
+  <section class="film" id="f-escape">
+    <h2 data-en="Stopped and released, five times a second">1秒に5回、<wbr>止めては放す</h2>
+    <div class="stage"><canvas id="c-escape" role="img" aria-label="ガンギ車とアンクルとテンプの動き" data-en-label="The escape wheel, pallet fork and balance in motion"></canvas><div class="tags"></div></div>
+    <div class="ctl"><div class="bars"></div><p class="cap"></p><div class="row"><button class="play" type="button"></button><button class="try" type="button" data-en="Try it yourself">自分で動かす</button><button data-sound type="button" aria-pressed="false" data-en="Sound on">音を出す</button></div></div>
+  </section>
+  <section class="film" id="f-heart">
+    <h2 data-en="Back to 0 from anywhere">どこからでも、<wbr>0に戻る</h2>
+    <div class="stage"><canvas id="c-heart" role="img" aria-label="ストップウォッチの針が、ハート形の部品で0に戻る仕組み" data-en-label="How a heart-shaped cam returns a stopwatch hand to 0"></canvas><div class="tags"></div></div>
+    <div class="ctl"><div class="bars"></div><p class="cap"></p><div class="row"><span class="hands" hidden><button class="btn" id="push" type="button" data-en="Push">押す</button></span><button class="play" type="button"></button><button class="try" type="button" data-en="Try it yourself">自分で動かす</button></div></div>
+  </section>
+  <section class="entry" id="entry">
+    <h2 data-en="Where would you like to start?">どこから始めますか</h2>
+    <ul class="levels">
+      <li><a href="build.html?level=assist"><strong data-en="Training wheels">補助輪あり</strong><span class="count" data-en="4 parts to go">残り4点から</span><span data-en="The next part and its place light up. Start here if you are new.">次の部品と置き場所が光ります。初めての方はここから。</span></a></li>
+      <li><a href="build.html?level=guide"><strong data-en="Guided">道案内あり</strong><span class="count" data-en="27 parts">27点</span><span data-en="Pick up a part and its place lights up. You work out the order.">部品を持つと、置き場所が光ります。順番は自分で考えます。</span></a></li>
+      <li><a href="build.html?level=ask"><strong data-en="Hints on request">困ったときだけ</strong><span class="count" data-en="27 parts">27点</span><span data-en="You get only the names. Hints appear when you ask.">名前だけを頼りに組みます。ヒントは押したときだけ出ます。</span></a></li>
+      <li><a href="build.html?level=none"><strong data-en="No hints">ノーヒント</strong><span class="count" data-en="27 parts">27点</span><span data-en="No names, no hints. Study each shape and find where it meshes.">名前もヒントもありません。形を見て、かみ合う場所を探します。</span></a></li>
+    </ul>
+  </section>
+  <section class="film kinds" id="s-kinds">
+    <h2 data-en="Same name, different insides">同じ名前でも、<wbr>中身は違う</h2>
+    <div class="stage"><canvas id="c-kinds" role="img" aria-label="1秒に刻む回数が違う2つのテンプ" data-en-label="Two balances beating at different rates"></canvas><div class="pair"><b data-en="5 beats a second">1秒に5回</b><b id="hz-b" data-en="8 beats a second">1秒に8回</b></div></div>
+    <div class="ctl"><p class="cap" data-en="What is inside depends on the maker and the era. Take the number of beats a second.">年代やメーカーで、中の作りは変わります。たとえば、テンプが1秒に刻む回数。</p><div class="seg" role="group" aria-label="右側の1秒に刻む回数" data-en-label="Beats a second for the one on the right" id="hz"><button type="button" data-hz="6" data-en="6 beats">6回</button><button type="button" data-hz="8" data-en="8 beats">8回</button><button type="button" data-hz="10" data-en="10 beats">10回</button></div><p class="note" id="hz-note" aria-live="polite"></p></div>
+  </section>
+  <section class="can">
+    <table>
+      <caption data-en="What you can try here">このアプリで触れること</caption>
+      <thead><tr><th scope="col" data-en="Type">種類</th><th scope="col" data-en="What is different">中身の違い</th><th scope="col" data-en="In this app">このアプリでは</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" data-en="Hand-wound">手巻き</th><td data-en="Wound by the crown. The seconds hand sits at 6 o’clock, directly on the fourth wheel">リューズで巻く。秒針は6時位置で、四番車に直接付く</td><td><a href="#entry" data-en="Build every part">全部品を組める</a></td></tr>
+        <tr><th scope="row" data-en="Chronograph">クロノグラフ</th><td data-en="Adds parts that start, stop and reset a timer">測る、止める、0に戻す仕組みが加わる</td><td><a href="#f-heart" data-en="Try the reset">0に戻す仕組みに触れる</a><span data-en=" (assembly not available)">(組み立ては未対応)</span></td></tr>
+        <tr><th scope="row" data-en="Beat rate">刻む回数</th><td data-en="From 5 to 10 a second, depending on era and design">5回から10回まで、年代や設計で異なる</td><td><a href="#s-kinds" data-en="Compare them">見比べられる</a></td></tr>
+        <tr class="yet"><th scope="row" data-en="Automatic">自動巻き</th><td data-en="A weight swung by your arm winds the spring">腕の動きで回るおもりがゼンマイを巻く</td><td data-en="Not available">未対応</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="closing">
+    <h2 data-en="Kept in a form the next person can touch">次の人が、<wbr>触れる形で残したい</h2>
+    <p data-en="Meshing teeth and the split-second work of the escapement are hard to grasp from reading alone. This app keeps them in a form you can touch, especially the parts that are hardest to picture.">歯車のかみ合いも、脱進機の一瞬の動きも、読むだけではなかなかつかめません。わかりにくいところほど触ってわかるように、このアプリとして残しています。</p>
+    <p data-en="“Toki - Amu” means “weaving time” in Japanese.">名前の「Toki - Amu」は、「時を編む」という意味です。</p>
+    <div class="cta"><a class="btn" href="#entry" data-en="Build it">組んでみる</a><span data-en="Free, no sign-up">無料、登録不要</span></div>
+  </section>
+</main>
+<footer><p><span data-en="The parts are shaped and arranged to make the mechanism easy to see. This is not a drawing of a real product. The levers that move when you pull the crown are on the dial side in most real watches. Here they are on the back so you can see them. 3D by ">部品の形と配置は、仕組みが見えやすいように整理したものです。実在の製品の図面ではありません。リューズを引いたときに動くレバー類は、実物の多くでは文字盤側にありますが、見やすいよう裏蓋側に置いています。3D表示に </span><a href="vendor/three/LICENSE">Three.js(MIT)</a><span data-en="."> を使っています。</span></p></footer>
+<noscript data-en="This page uses JavaScript to show a 3D watch.">このページはJavaScriptを使って3Dの時計を表示します。</noscript>
+</body>
+</html>

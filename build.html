@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11151a">
+<title data-en="Toki - Amu | Build a mechanical watch by hand">Toki - Amu | 自分の手で組み上げる、機械式時計</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script src="js/lang.js"></script>
+<script src="js/page.js" defer></script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="modulepreload" href="js/shared-C2NW22YI.js">
+<script type="module" src="js/build.js"></script>
+</head>
+<body class="bench">
+<header class="bar"><a href="index.html#entry" data-en="Back">戻る</a><div class="prog"><i id="fill"></i></div><span id="count"></span><button type="button" id="more" data-en="Menu">メニュー</button></header>
+<div class="info" id="info" aria-live="polite"><h1 id="name"></h1><p id="say"></p></div>
+<div class="work">
+  <canvas id="c-build" role="img" aria-label="組み立て中の時計" data-en-label="The watch you are building"></canvas>
+  <div class="chips" id="chips"><button type="button" id="tune" hidden data-en="Tune">精度</button><button type="button" id="open" aria-pressed="false" hidden data-en="Explode">分解</button><button type="button" id="slow" aria-pressed="false" hidden data-en="1×">等速</button><button type="button" id="pull" aria-pressed="false" hidden data-en="Pull">引く</button><button type="button" class="wind" id="wind" hidden><span id="wind-t" data-en="Wind">巻く</span><small id="left"></small></button></div>
+  <div class="reg" id="reg" hidden><div class="reg-top"><output id="rate" for="dial-in"></output><button type="button" id="tune-end" data-en="Done">終える</button></div><canvas id="trace" aria-hidden="true"></canvas><label><span data-en="− slower">− 遅く</span><input type="range" id="dial-in" min="-100" max="100" step="1" value="0" aria-label="緩急針の位置" data-en-label="Regulator position"><span data-en="faster +">速く +</span></label></div>
+  <div class="fab" id="fab"><button type="button" id="hint" hidden data-en="Hint">ヒント</button><button type="button" id="clear" aria-pressed="true" data-en="X-ray">透かす</button><button type="button" id="side" aria-pressed="false" data-en="Side">横から</button><button type="button" id="flip" data-en="Flip">裏返す</button><button type="button" id="undo" data-en="Undo">1つ戻す</button></div>
+</div>
+<ul class="tray" id="tray" aria-label="部品" data-en-label="Parts"></ul>
+<dialog id="menu" aria-label="メニュー" data-en-label="Menu"><button type="button" data-sound aria-pressed="false" data-en="Sound on">音を出す</button><button type="button" id="restart" data-en="Start over">最初から組み直す</button><a href="index.html#entry" data-en="Change level">難しさを選び直す</a><button type="button" data-lang>English</button><button type="button" id="close" data-en="Close">閉じる</button></dialog>
+</body>
+</html>
