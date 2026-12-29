@@ -42,3 +42,11 @@ esbuild(0.28.2、`build/package-lock.json`でハッシュまで固定)を、VM�
 3. `limactl shell --workdir /work watch docker run --network none --read-only --cap-drop ALL --security-opt no-new-privileges -v /work/site:/src:ro -v /work/dist/r2:/out toki-build`
 4. `compose.yaml`の`release`の出力先を書き換えて起動し、http://127.0.0.1:5173/ で確認する
 
+
+## ライセンス
+プログラムと文章は[MITライセンス](LICENSE)です。著作権表示を残せば、使う、直す、配る、売ることができます。
+
+- **名前とロゴは対象外です。** 「Toki - Amu」の名前と、ロゴ・アイコン(`site/logo.svg`、`site/icon.svg`、`site/touch.png`、`site/og.jpg`、`site/js/mark.js`と、`site/index.html`の中のロゴ)は、このライセンスに含みません。改造版を公開するときは、別の名前とロゴに差し替えてください。
+- 同梱のThree.jsは、Three.jsのMITライセンス(`site/vendor/three/LICENSE`)に従います。
+
+The code and text are MIT licensed. The name "Toki - Amu" and the logo are not: please use your own when you publish a modified version.
